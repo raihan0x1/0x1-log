@@ -14,9 +14,11 @@ fi
 
 echo "==> Checking dashboard JavaScript"
 if command -v node >/dev/null 2>&1; then
-  node --check ox1log/dashboard/static/app.js
+  for f in ox1log/dashboard/static/*.js; do
+    node --check "$f"
+  done
 else
-  echo "  (node not installed locally; skipping app.js syntax check)"
+  echo "  (node not installed locally; skipping dashboard JS syntax check)"
 fi
 
 echo "==> Running test suite"

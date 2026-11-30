@@ -208,23 +208,33 @@
 
 <aside id="inspector" class="inspector" aria-labelledby="detail-title" aria-hidden="true">
   <div class="insp-head">
-    <div class="insp-titles">
-      <div id="detail-badge-bar" class="detail-badges"></div>
-      <h2 id="detail-title">Event</h2>
-    </div>
-    <div class="insp-actions">
-      <button type="button" class="btn small" id="detail-copy-json">Copy JSON</button>
-      <button type="button" class="btn small" id="detail-copy-curl" hidden title="Secrets stay redacted">Copy as cURL</button>
-      <button type="button" class="btn small" id="detail-trace-btn" hidden>View trace</button>
+    <div class="insp-top">
+      <div class="insp-titles">
+        <div id="detail-badge-bar" class="detail-badges"></div>
+        <h2 id="detail-title">Event</h2>
+      </div>
       <button type="button" class="btn small quiet" id="detail-close" aria-label="Close inspector">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+    <div class="insp-actions">
+      <button type="button" class="btn small" id="detail-download-md">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>Download .md
+      </button>
+      <button type="button" class="btn small" id="detail-copy-md">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>Copy .md
+      </button>
+      <button type="button" class="btn small" id="detail-copy-json">Copy JSON</button>
+      <button type="button" class="btn small" id="detail-copy-curl" hidden title="Secrets stay redacted">Copy as cURL</button>
+      <button type="button" class="btn small" id="detail-trace-btn" hidden>View trace</button>
+    </div>
+    <span class="sr-only" id="insp-status" role="status"></span>
   </div>
   <div id="detail-body"></div>
   <div class="insp-hint"><kbd>J</kbd> and <kbd>K</kbd> move between events. <kbd>Esc</kbd> closes this panel.</div>
 </aside>
 
+<script src="static/export.js"></script>
 <script src="static/app.js"></script>
 </body>
 </html>

@@ -492,3 +492,21 @@ def test_fonts_are_served_and_cacheable(client_and_collector):
         assert r.status_code == 200
         assert r.headers["content-type"] == "font/woff2"
         assert "max-age" in r.headers["cache-control"]
+
+
+def test_dashboard_serves_markdown_export_assets_and_actions(client_and_collector):
+    client, _ = client_and_collector
+    html = client.get("/0x1log/", params={"token": TOKEN}).text
+    assert 'id="detail-download-md"' in html
+    assert 'id="detail-copy-md"' in html
+    assert 'id="insp-status"' in html
+    assert html.index("static/export.js") < html.index("static/app.js")
+
+    exp = client.get("/0x1log/static/export.js")
+    assert exp.status_code == 200
+    assert exp.headers["cache-control"] == "no-store"
+    assert "Ox1logExport" in exp.text
+
+    js = client.get("/0x1log/static/app.js").text
+    assert "Ox1logExport" in js
+    assert "downloadFile" in js

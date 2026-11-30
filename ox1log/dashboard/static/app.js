@@ -252,19 +252,77 @@
     });
   }
 
+  var lastStatusMsg = "";
+  var statusTimer = 0;
+  function announceStatus(msg) {
+    var el = $("insp-status");
+    if (!el || !msg) return;
+    var text = msg === lastStatusMsg ? msg + "\u00A0" : msg;
+    lastStatusMsg = text;
+    clearTimeout(statusTimer);
+    el.textContent = "";
+    requestAnimationFrame(function () { el.textContent = text; });
+    statusTimer = setTimeout(function () { el.textContent = ""; }, 1800);
+  }
+
+  function flashButton(btn, label, ok) {
+    announceStatus(label);
+    if (!btn) return;
+    if (btn._origHtml === undefined) btn._origHtml = btn.innerHTML;
+    clearTimeout(btn._copied);
+    btn.classList.remove("copied", "copy-failed");
+    btn.classList.add(ok ? "copied" : "copy-failed");
+    btn.innerHTML = (ok ? ICON.check : "") + esc(label);
+    btn._copied = setTimeout(function () {
+      btn.innerHTML = btn._origHtml;
+      btn.classList.remove("copied", "copy-failed");
+    }, 1400);
+  }
+
+  function legacyCopy(text) {
+    var previousFocus = document.activeElement;
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    document.body.appendChild(field);
+    field.select();
+    try {
+      return document.execCommand("copy");
+    } catch (e) {
+      return false;
+    } finally {
+      field.remove();
+      if (previousFocus && previousFocus.focus) previousFocus.focus({ preventScroll: true });
+    }
+  }
+
   function copyText(text, btn, done) {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-    navigator.clipboard.writeText(text).then(function () {
-      if (!btn) return;
-      var old = btn.innerHTML;
-      btn.classList.add("copied");
-      btn.innerHTML = ICON.check + (done || "Copied");
-      clearTimeout(btn._copied);
-      btn._copied = setTimeout(function () {
-        btn.innerHTML = old;
-        btn.classList.remove("copied");
-      }, 1400);
-    }).catch(function () { /* ignore */ });
+    var okLabel = done || "Copied";
+    function succeed() { flashButton(btn, okLabel, true); }
+    function fail() {
+      if (legacyCopy(text)) succeed();
+      else flashButton(btn, "Copy failed", false);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(succeed, fail);
+    } else {
+      fail();
+    }
+  }
+
+  function downloadFile(filename, content, btn) {
+    var blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    flashButton(btn, "Downloaded", true);
   }
 
   /* Tabs (WAI-ARIA tablist, automatic activation) */
@@ -1299,6 +1357,16 @@
     var tid = this.getAttribute("data-opentrace");
     closeInspector();
     if (tid) openTrace(tid);
+  });
+  $("detail-download-md").addEventListener("click", function () {
+    if (detailEvent && window.Ox1logExport) {
+      downloadFile(window.Ox1logExport.eventFilename(detailEvent), window.Ox1logExport.eventToMarkdown(detailEvent), this);
+    }
+  });
+  $("detail-copy-md").addEventListener("click", function () {
+    if (detailEvent && window.Ox1logExport) {
+      copyText(window.Ox1logExport.eventToMarkdown(detailEvent), this);
+    }
   });
   $("detail-copy-json").addEventListener("click", function () {
     if (detailEvent) copyText(JSON.stringify(detailEvent, null, 2), this);

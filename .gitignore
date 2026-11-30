@@ -50,3 +50,6 @@ htmlcov/
 
 # Impeccable review captures (regenerated each design pass)
 .impeccable/review/
+
+# Local research notes
+docs/research/

@@ -1,16 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/raihan0x1/0x1-log/main/docs/banner-dark.webp">
+  <img alt="raihan0x1/0x1-log — Embedded observability for FastAPI" src="https://raw.githubusercontent.com/raihan0x1/0x1-log/main/docs/banner-light.webp">
+</picture>
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/raihan0x1/0x1-log/main/docs/logo.svg" width="64" alt="0x1LOG">
-</p>
-<h1 align="center">0x1LOG</h1>
-<p align="center">
-  <em>Embedded observability for FastAPI. One install, one SQLite file, zero external infrastructure.</em>
-</p>
-<p align="center">
-  <a href="https://pypi.org/project/0x1-log/"><img src="https://img.shields.io/pypi/v/0x1-log?style=flat-square&color=111111&label=pypi" alt="PyPI version"></a>
-  <a href="https://pypi.org/project/0x1-log/"><img src="https://img.shields.io/pypi/pyversions/0x1-log?style=flat-square&color=111111&label=python" alt="Python versions"></a>
-  <a href="https://github.com/raihan0x1/0x1-log/actions/workflows/ci.yml"><img src="https://github.com/raihan0x1/0x1-log/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=nahiarhd_nahiarhdlog"><img src="https://sonarcloud.io/api/project_badges/measure?project=nahiarhd_nahiarhdlog&metric=alert_status" alt="Quality Gate Status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license"></a>
+  <a href="https://pypi.org/project/0x1-log/"><img src="https://img.shields.io/pypi/v/0x1-log?style=flat-square&color=121A2E&label=pypi" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/0x1-log/"><img src="https://img.shields.io/pypi/pyversions/0x1-log?style=flat-square&color=121A2E&label=python" alt="Python versions"></a>
+  <a href="https://github.com/raihan0x1/0x1-log/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/raihan0x1/0x1-log/ci.yml?branch=main&style=flat-square&label=CI&labelColor=121A2E" alt="CI"></a>
+  <a href="https://github.com/raihan0x1/0x1-log/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-121A2E?style=flat-square" alt="MIT license"></a>
 </p>
 <p align="center">
   <picture>

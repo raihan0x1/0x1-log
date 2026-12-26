@@ -22,7 +22,7 @@ from ox1log.postgres import PostgresStorage, _escape_like
 from ox1log.query import LogFilter, get_trace, search_logs
 from ox1log.storage import SQLiteStorage
 
-_TEST_DB = "0x1log_test"
+_TEST_DB = "ox1log_test"
 
 
 def _replace_dbname(dsn, name):

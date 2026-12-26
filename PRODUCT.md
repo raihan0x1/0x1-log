@@ -8,7 +8,7 @@ web
 
 ## Users
 
-A mix, with no dominant type (confirmed): developers who ship their own FastAPI app and check what it did in production; small teams that want history and search without running ELK or a SaaS; engineers answering an alert (Telegram, webhook, email) who need the failing request and its traceback fast; and builders of AI/LLM apps who read agent runs as spans with models, tokens, prompts, and tool calls. They open the dashboard inside their own app at `/nahiarhdlog`, often alongside their editor or terminal, sometimes for seconds after a deploy, sometimes for an hour with live tail running.
+A mix, with no dominant type (confirmed): developers who ship their own FastAPI app and check what it did in production; small teams that want history and search without running ELK or a SaaS; engineers answering an alert (Telegram, webhook, email) who need the failing request and its traceback fast; and builders of AI/LLM apps who read agent runs as spans with models, tokens, prompts, and tool calls. They open the dashboard inside their own app at `/0x1log`, often alongside their editor or terminal, sometimes for seconds after a deploy, sometimes for an hour with live tail running.
 
 ## Product Purpose
 
